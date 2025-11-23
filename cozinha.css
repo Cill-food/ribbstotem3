@@ -1,0 +1,223 @@
+/* cozinha.css */
+/* Estilos profissionais inspirados em apps de delivery e KDS */
+
+:root {
+  --primary: #ff4500; /* Cor principal laranja */
+  --secondary: #ffd500; /* Amarelo para destaques */
+  --background: #f4f4f4; /* Fundo claro */
+  --text: #333; /* Texto escuro */
+  --success: #28a745; /* Verde para concluído */
+  --error: #dc3545; /* Vermelho para cancelado */
+  --pending: #ffc107; /* Amarelo para pendente */
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --border: #ddd;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  width: 95%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: var(--primary);
+  font-size: 2em;
+}
+
+p {
+  color: var(--text);
+  font-size: 1em;
+}
+
+.btn-atualizar {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 10px;
+}
+
+.btn-atualizar:hover {
+  background: #e63e00;
+}
+
+section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  color: var(--secondary);
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+.pedidos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.pedido-card {
+  background: #f9f9f9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.pedido-card:hover {
+  transform: translateY(-5px);
+}
+
+.pedido-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.pedido-id {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.pedido-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  color: white;
+}
+
+.status-pendente {
+  background: var(--pending);
+  color: var(--text);
+}
+
+.status-aceito {
+  background: var(--primary);
+}
+
+.status-concluido {
+  background: var(--success);
+}
+
+.status-cancelado {
+  background: var(--error);
+}
+
+.pedido-cliente {
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.pedido-itens {
+  margin-bottom: 15px;
+}
+
+.item-detalhe {
+  margin: 5px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--primary);
+}
+
+.item-mod {
+  font-size: 0.9em;
+  color: #666;
+  margin-left: 15px;
+}
+
+.pedido-total {
+  text-align: right;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.pedido-botoes {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-aceitar,
+.btn-concluir,
+.btn-cancelar {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-weight: bold;
+}
+
+.btn-aceitar {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-aceitar:hover {
+  background: #e63e00;
+}
+
+.btn-concluir {
+  background: var(--success);
+  color: white;
+}
+
+.btn-concluir:hover {
+  background: #218838;
+}
+
+.btn-cancelar {
+  background: var(--error);
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background: #c82333;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .pedidos-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .pedido-botoes {
+    flex-direction: column;
+  }
+}

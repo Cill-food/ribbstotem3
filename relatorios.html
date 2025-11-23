@@ -1,0 +1,101 @@
+<!-- relatorios.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relatórios - RibbsZn</title>
+    <link rel="stylesheet" href="relatorios.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Relatórios Gerenciais</h1>
+        <p>
+          Visualize dados de vendas, estoque e pedidos. Atualize para ver as
+          últimas informações.
+        </p>
+        <div class="filtros-data">
+          <label for="from_date">De:</label>
+          <input type="date" id="from_date" />
+          <label for="to_date">Até:</label>
+          <input type="date" id="to_date" />
+          <label for="filtro_status">Status:</label>
+          <select id="filtro_status">
+            <option value="">Todos</option>
+            <option value="pendente">Pendente</option>
+            <option value="aceito">Aceito</option>
+            <option value="concluido">Concluído</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+          <label for="filtro_cliente">Cliente:</label>
+          <input
+            type="text"
+            id="filtro_cliente"
+            placeholder="Nome do cliente"
+          />
+          <button id="aplicarFiltros" class="btn-filtrar">
+            Aplicar Filtros
+          </button>
+        </div>
+        <button id="atualizarRelatorios" class="btn-atualizar">
+          Atualizar Relatórios
+        </button>
+        <button id="exportPdf" class="btn-export">Exportar para PDF</button>
+      </header>
+
+      <section id="relatorio-vendas">
+        <h2>Relatório de Vendas</h2>
+        <div class="relatorio-conteudo">
+          <p>Total de Pedidos: <span id="total-pedidos">0</span></p>
+          <p>Receita Total: R$ <span id="receita-total">0.00</span></p>
+          <h3>Gráfico de Vendas Diárias</h3>
+          <canvas id="vendasDiariasChart" width="400" height="200"></canvas>
+          <h3>Gráfico de Itens Mais Vendidos</h3>
+          <canvas id="topItensChart" width="400" height="200"></canvas>
+          <h3>Distribuição por Status</h3>
+          <canvas id="statusPieChart" width="400" height="200"></canvas>
+          <h3>Receita por Método de Pagamento</h3>
+          <canvas id="pagamentoBarChart" width="400" height="200"></canvas>
+        </div>
+      </section>
+
+      <section id="relatorio-estoque">
+        <h2>Relatório de Estoque Avançado</h2>
+        <div class="relatorio-conteudo">
+          <h3>Itens com Baixo Estoque (menos de 5 unidades)</h3>
+          <ul id="baixo-estoque"></ul>
+          <h3>Itens Indisponíveis</h3>
+          <ul id="itens-indisponiveis"></ul>
+          <h3>Gráfico de Níveis de Estoque por Categoria</h3>
+          <canvas id="estoqueCategoriaChart" width="400" height="200"></canvas>
+        </div>
+      </section>
+
+      <section id="relatorio-pedidos">
+        <h2>Histórico de Pedidos</h2>
+        <div class="relatorio-conteudo">
+          <table id="tabela-pedidos">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="relatorios.js"></script>
+  </body>
+</html>

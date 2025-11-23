@@ -1,0 +1,33 @@
+<!-- cozinha.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cozinha - RibbsZn</title>
+    <link rel="stylesheet" href="cozinha.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Pedidos na Cozinha</h1>
+        <p>
+          Visualize e gerencie pedidos pendentes. Atualize para ver novos
+          pedidos.
+        </p>
+        <button id="atualizarPedidos" class="btn-atualizar">
+          Atualizar Pedidos
+        </button>
+      </header>
+
+      <section id="pedidos-pendentes">
+        <h2>Pedidos Pendentes</h2>
+        <div class="pedidos-lista" id="listaPedidos"></div>
+      </section>
+    </div>
+
+    <audio id="newOrderSound" src="sons/new_order.mp3" preload="auto"></audio>
+
+    <script src="cozinha.js"></script>
+  </body>
+</html>
